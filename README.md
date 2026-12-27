@@ -133,6 +133,12 @@ Keep all credentials in environment variables and never commit real contact data
 
 Report vulnerabilities privately: [Security policy](SECURITY.md). Before publishing or deploying this project, review the [open-source release gate](docs/open-source-readiness.md).
 
+## Contributors
+
+Thanks to the external contributors who have made improvements to this project:
+
+- [@Yheo-Nr1](https://github.com/Yheo-Nr1) — accessible selected category filter state ([#126](https://github.com/altsun/relationships/pull/126)).
+
 ## Contributing and license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). This project is licensed under [GNU AGPL-3.0-only](LICENSE).
