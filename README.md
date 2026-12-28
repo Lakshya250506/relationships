@@ -135,9 +135,12 @@ Report vulnerabilities privately: [Security policy](SECURITY.md). Before publish
 
 ## Contributors
 
+[![Repository contributors](https://contrib.rocks/image?repo=altsun/relationships)](https://github.com/altsun/relationships/graphs/contributors)
+
 Thanks to the external contributors who have made improvements to this project:
 
 - [@Yheo-Nr1](https://github.com/Yheo-Nr1) — accessible selected category filter state ([#126](https://github.com/altsun/relationships/pull/126)).
+- [@trydavidqix](https://github.com/trydavidqix) — screen-reader current-section navigation ([#131](https://github.com/altsun/relationships/pull/131)).
 
 ## Contributing and license
 
