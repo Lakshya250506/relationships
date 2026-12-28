@@ -51,6 +51,11 @@ async function run() {
       "--enable-blink-features=ComputedAccessibilityInfo",
       "--virtual-time-budget=5000", "--dump-dom", pathToFileURL(html).href,
     ], { encoding: "utf8" });
+    if (process.argv.includes("--keyboard")) {
+      execFileSync("python3", [join(import.meta.dirname, "keyboard.py"), pathToFileURL(html).href], {
+        stdio: "inherit",
+      });
+    }
     return result.match(/data-result="([^"]+)"/)?.[1];
   } finally {
     rmSync(dir, { recursive: true, force: true });
