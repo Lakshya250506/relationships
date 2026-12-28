@@ -10,9 +10,16 @@ import { api } from "@/lib/api";
 import type { Category } from "@/types";
 
 const PRESET_COLORS = [
-  "#3b82f6", "#ef4444", "#10b981", "#f59e0b",
-  "#8b5cf6", "#ec4899", "#06b6d4", "#84cc16",
-  "#f97316", "#6b7280",
+  { hex: "#3b82f6", name: "Xanh dương" },
+  { hex: "#ef4444", name: "Đỏ" },
+  { hex: "#10b981", name: "Xanh ngọc" },
+  { hex: "#f59e0b", name: "Vàng hổ phách" },
+  { hex: "#8b5cf6", name: "Tím" },
+  { hex: "#ec4899", name: "Hồng" },
+  { hex: "#06b6d4", name: "Xanh lơ" },
+  { hex: "#84cc16", name: "Xanh lá mạ" },
+  { hex: "#f97316", name: "Cam" },
+  { hex: "#6b7280", name: "Xám" },
 ];
 
 interface EditRowProps {
@@ -51,12 +58,14 @@ function EditRow({ initial, onSave, onCancel }: EditRowProps) {
           placeholder="Tên category"
         />
         <div className="flex gap-1">
-          {PRESET_COLORS.map((c) => (
+          {PRESET_COLORS.map(({ hex, name }) => (
             <button
-              key={c}
-              onClick={() => setColor(c)}
+              key={hex}
+              aria-label={name}
+              aria-pressed={color === hex}
+              onClick={() => setColor(hex)}
               className="w-5 h-5 rounded-full border-2 transition-transform hover:scale-110"
-              style={{ backgroundColor: c, borderColor: color === c ? "#1e40af" : "transparent" }}
+              style={{ backgroundColor: hex, borderColor: color === hex ? "#1e40af" : "transparent" }}
             />
           ))}
         </div>
@@ -149,7 +158,7 @@ export default function CategoriesPage() {
               <Card className="border-primary/40">
                 <CardContent className="py-4">
                   <EditRow
-                    initial={{ name: "", color: PRESET_COLORS[0] }}
+                    initial={{ name: "", color: PRESET_COLORS[0].hex }}
                     onSave={create}
                     onCancel={() => setCreating(false)}
                   />
