@@ -141,6 +141,7 @@ Thanks to the external contributors who have made improvements to this project:
 
 - [@Yheo-Nr1](https://github.com/Yheo-Nr1) — accessible selected category filter state ([#126](https://github.com/altsun/relationships/pull/126)).
 - [@trydavidqix](https://github.com/trydavidqix) — screen-reader current-section navigation ([#131](https://github.com/altsun/relationships/pull/131)).
+- [@hdphuc201](https://github.com/hdphuc201) — persistent Vietnamese accessible name for contact search ([#139](https://github.com/altsun/relationships/pull/139)).
 
 ## Contributing and license
 
