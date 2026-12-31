@@ -1,0 +1,106 @@
+# Manual, default-off read-only observation. The exact SHA flag is absent
+# by default; separate owner authorization is required for a single live run.
+name: contributors-reader-pilot
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Owner-approved one read-only observation; no writer.
+        required: true
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: contributors-reader-pilot-single-repo
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: >-
+      github.repository == 'altsun/relationships' &&
+      github.repository_id == 1234370048 &&
+      github.repository_owner_id == 23631165 &&
+      github.repository_owner == 'altsun' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.actor == 'altsun' &&
+      github.actor_id == '23631165' &&
+      github.triggering_actor == 'altsun' &&
+      github.ref == 'refs/heads/main' &&
+      github.ref_type == 'branch' &&
+      github.workflow_ref == 'altsun/relationships/.github/workflows/contributors-reader-pilot.yml@refs/heads/main' &&
+      github.workflow_sha == github.sha &&
+      vars.RELATIONSHIPS_CONTRIBUTOR_READER_PILOT_SHA == github.sha &&
+      github.run_attempt == 1 &&
+      inputs.confirm == 'approved-one-read-only-observation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout immutable reviewed central reader (no persisted credentials)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: altsun/agent-ops
+          ref: 5d3b510f425984ea3b2a0ddb8da2cec1b59a1c93
+          path: pilot-source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify source and debug-disabled context before token handoff
+        shell: bash
+        env:
+          PILOT_APPROVED_SHA: ${{ vars.RELATIONSHIPS_CONTRIBUTOR_READER_PILOT_SHA }}
+        run: |
+          set -euo pipefail
+          test -z "${RUNNER_DEBUG:-}${ACTIONS_STEP_DEBUG:-}${ACTIONS_RUNNER_DEBUG:-}"
+          test "$(git -C pilot-source rev-parse HEAD)" = "5d3b510f425984ea3b2a0ddb8da2cec1b59a1c93"
+          test "$(git -C pilot-source status --porcelain)" = ""
+          test -n "${PILOT_APPROVED_SHA:-}"
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$PILOT_APPROVED_SHA" = "$GITHUB_SHA"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          (cd pilot-source; sha256sum --check --status <<'PILOT_SOURCE_SHA256'
+          05d5bb4dc8b53c28615302bb9f4355c802197988fab33f8789876b5abf85cbfd  scripts/check-relationships-contributors-open-prs.py
+          c88308b54abb3e7c5215f3b8d43e2e8f9f907c949e801799fd837907b2dea9e2  scripts/plan-contributors-readme.py
+          798d418693b7d563a73c0ae6f9adabb7f7e0f41a8e5a736d26f6ae09c14ac813  scripts/read-contributors-transport.py
+          8e69fe57d8747d8d49536d0fde9eec2b57e0de12000133e0e2366cde7dccee14  scripts/read-relationships-contributors-transport.py
+          fc800bc03a66b620364b2d490b5d02012cffcc96aa97475ea6469d7476d23374  scripts/run-relationships-contributors-reader-pilot.py
+          021160d908d3c92635bbd3c2cd0c716f319c4c59654c4989777ae51dd0ced3bd  scripts/preview-contributors-reader-p2.py
+          a36d264a58cfb8f33610bed376a641c63ffcecb1789e3692036e12f7f6b16799  .github/workflows/contributors-readme.yml
+          PILOT_SOURCE_SHA256
+          )
+      - name: Observe only (no raw response, artifact or write)
+        shell: bash
+        env:
+          PILOT_READ_TOKEN: ${{ github.token }}
+          PILOT_CONFIRM: ${{ inputs.confirm }}
+          PILOT_APPROVED_SHA: ${{ vars.RELATIONSHIPS_CONTRIBUTOR_READER_PILOT_SHA }}
+        run: |
+          set -euo pipefail
+          set +x
+          test -z "${RUNNER_DEBUG:-}${ACTIONS_STEP_DEBUG:-}${ACTIONS_RUNNER_DEBUG:-}"
+          test "$(git -C pilot-source rev-parse HEAD)" = "5d3b510f425984ea3b2a0ddb8da2cec1b59a1c93"
+          test "$(git -C pilot-source status --porcelain)" = ""
+          test -n "${PILOT_APPROVED_SHA:-}"
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$PILOT_APPROVED_SHA" = "$GITHUB_SHA"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          (cd pilot-source; sha256sum --check --status <<'PILOT_SOURCE_SHA256'
+          05d5bb4dc8b53c28615302bb9f4355c802197988fab33f8789876b5abf85cbfd  scripts/check-relationships-contributors-open-prs.py
+          c88308b54abb3e7c5215f3b8d43e2e8f9f907c949e801799fd837907b2dea9e2  scripts/plan-contributors-readme.py
+          798d418693b7d563a73c0ae6f9adabb7f7e0f41a8e5a736d26f6ae09c14ac813  scripts/read-contributors-transport.py
+          8e69fe57d8747d8d49536d0fde9eec2b57e0de12000133e0e2366cde7dccee14  scripts/read-relationships-contributors-transport.py
+          fc800bc03a66b620364b2d490b5d02012cffcc96aa97475ea6469d7476d23374  scripts/run-relationships-contributors-reader-pilot.py
+          021160d908d3c92635bbd3c2cd0c716f319c4c59654c4989777ae51dd0ced3bd  scripts/preview-contributors-reader-p2.py
+          a36d264a58cfb8f33610bed376a641c63ffcecb1789e3692036e12f7f6b16799  .github/workflows/contributors-readme.yml
+          PILOT_SOURCE_SHA256
+          )
+          printf '%s' "$PILOT_READ_TOKEN" | env -i \
+            GITHUB_ACTIONS="$GITHUB_ACTIONS" RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" \
+            GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" \
+            GITHUB_REPOSITORY_ID="$GITHUB_REPOSITORY_ID" GITHUB_REPOSITORY_OWNER="$GITHUB_REPOSITORY_OWNER" \
+            GITHUB_REPOSITORY_OWNER_ID="$GITHUB_REPOSITORY_OWNER_ID" GITHUB_ACTOR="$GITHUB_ACTOR" \
+            GITHUB_ACTOR_ID="$GITHUB_ACTOR_ID" GITHUB_TRIGGERING_ACTOR="$GITHUB_TRIGGERING_ACTOR" \
+            GITHUB_REF="$GITHUB_REF" GITHUB_REF_TYPE="$GITHUB_REF_TYPE" GITHUB_WORKFLOW_REF="$GITHUB_WORKFLOW_REF" \
+            GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" GITHUB_SERVER_URL="$GITHUB_SERVER_URL" \
+            GITHUB_API_URL="$GITHUB_API_URL" GITHUB_SHA="$GITHUB_SHA" GITHUB_WORKFLOW_SHA="$GITHUB_WORKFLOW_SHA" \
+            GITHUB_RUN_ID="$GITHUB_RUN_ID" PILOT_CONFIRM="$PILOT_CONFIRM" \
+            PILOT_CENTRAL_SHA="5d3b510f425984ea3b2a0ddb8da2cec1b59a1c93" \
+            /usr/bin/python3 -I -B pilot-source/scripts/run-relationships-contributors-reader-pilot.py --manual
