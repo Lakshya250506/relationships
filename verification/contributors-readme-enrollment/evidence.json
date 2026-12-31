@@ -1,0 +1,40 @@
+{
+  "FN": 0,
+  "FP": 0,
+  "actual_provider_calls": 0,
+  "base": "026160cbd23f465c934344e2358f5afc04f6cb3f",
+  "base_blob": "5bd7266f49f386e52ffa516dcdca09ef704bb086",
+  "base_tree": "11e48f111d92510144b758ba4258d5ca31057235",
+  "candidate_blob": "2922703bcaf2067d84175cd29f4498f3755064d0",
+  "candidate_mutants_detected": 5,
+  "central": "445ba5f6391b2b68cd7139c2cbb2a332efea9c02",
+  "double_census_pages_each": 2,
+  "heading_placement_negative": 1,
+  "historical_NO_CHANGE": 1,
+  "historical_adoption_checks": "NOT_RUN_OLD_BASE_ABSENT_AND_SCOPE_NOT_APPLICABLE",
+  "historical_author_ids": [
+    83865270,
+    193255351,
+    193415854
+  ],
+  "hosted": "NOT_RUN",
+  "linux_wsl": {
+    "normal": 0,
+    "optimized": 0
+  },
+  "literal_byte_controls": 1,
+  "marker_negative_controls": 8,
+  "new_PROPOSAL_ONLY": 1,
+  "observed_closed": 143,
+  "observed_eligible": 3,
+  "original_marker_refusal": 1,
+  "risk": "L3",
+  "same_python_results": true,
+  "schema": "relationships-contributors-readme-enrollment-v2",
+  "v1_prior": "d33be18f68e3248bdfdf7760eadda4089b96665f",
+  "windows": {
+    "normal": 0,
+    "optimized": 0
+  },
+  "worlds": 256
+}

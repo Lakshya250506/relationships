@@ -143,6 +143,10 @@ Thanks to the external contributors who have made improvements to this project:
 - [@trydavidqix](https://github.com/trydavidqix) — screen-reader current-section navigation ([#131](https://github.com/altsun/relationships/pull/131)).
 - [@hdphuc201](https://github.com/hdphuc201) — persistent Vietnamese accessible name for contact search ([#139](https://github.com/altsun/relationships/pull/139)).
 
+<!-- agent-ops:contributors:acknowledged-ids=83865270,193255351,193415854 -->
+<!-- agent-ops:contributors:start -->
+<!-- agent-ops:contributors:end -->
+
 ## Contributing and license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). This project is licensed under [GNU AGPL-3.0-only](LICENSE).
