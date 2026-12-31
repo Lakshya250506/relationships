@@ -114,3 +114,9 @@ Source: [Agent Ops reviewer registry](https://github.com/altsun/agent-ops/blob/1
 Read and follow [the shared PR attribution rule](.agents/rules/shared/pr-attribution.md) when creating a pull request.
 
 Source: [Agent Ops canonical attribution section](https://github.com/altsun/agent-ops/blob/375b4d6ef149fd72670e6fec854d3d3aefab9951/catalog/rules/core/git.md#agent-created-pull-request-attribution).
+
+## Shared agent-created issue attribution
+
+Read and follow [the shared issue attribution rule](.agents/rules/shared/pr-attribution.md#agent-created-issue-attribution) when creating an issue, including the preceding PR attribution section in that file. It uses the same GitHub attribution labels as for PRs, preserves existing task labels, and requires exact issue readback. Missing or uncertain attribution is HOLD, not success.
+
+Source: [Agent Ops canonical issue attribution section](https://github.com/altsun/agent-ops/blob/2415ba5ff57e52eb5e72416fa6374fae5c8cb8e7/catalog/rules/core/git.md#agent-created-issue-attribution).
